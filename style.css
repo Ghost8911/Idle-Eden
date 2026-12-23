@@ -158,3 +158,97 @@ button:active { transform: scale(0.95); }
 /* wilted: keep these last */
 #plant.wilted { background: olive; transform: rotate(10deg); transform-origin: bottom; }
 #plant.wilted::after { display: none; }
+/* clock & calendar */
+#time-widget {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #25402f;
+}
+
+.clocks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.analog-clock {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border: 2px solid #3a7d44;
+  border-radius: 50%;
+  background: #0f1c13;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.5);
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 4px;
+}
+
+.hand.hour { width: 3px; height: 26px; background: #cfe8cf; }
+.hand.minute { width: 2px; height: 34px; background: #9be28f; }
+.hand.second { width: 1.5px; height: 38px; background: #f4f1d0; }
+
+.center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: #9be28f;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#digital-clock {
+  font-family: ui-monospace, monospace;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #cfe8cf;
+}
+
+/* calendar */
+#calendar {
+  margin-top: 16px;
+  background: #101d14;
+  border: 1px solid #25402f;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+#cal-header {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #9be28f;
+  margin-bottom: 8px;
+}
+
+.cal-days, #cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+.cal-days span {
+  color: #8aa88a;
+  font-weight: 600;
+}
+
+#cal-grid span {
+  padding: 4px 0;
+  border-radius: 6px;
+  color: #cfe8cf;
+}
+
+#cal-grid span.today {
+  background: #3a7d44;
+  color: #fff;
+  font-weight: 700;
+}

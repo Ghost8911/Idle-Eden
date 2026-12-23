@@ -88,3 +88,57 @@ document.getElementById("reset").addEventListener("click", function () {
 });
 
 setInterval(render, 1000);
+// --- Clock & Calendar ---
+let lastCalDay = -1;
+
+function updateClock() {
+  const now = new Date();
+  const h = now.getHours();
+  const m = now.getMinutes();
+  const s = now.getSeconds();
+
+  // Analog hands
+  const hDeg = (h % 12) * 30 + m * 0.5;
+  const mDeg = m * 6 + s * 0.1;
+  const sDeg = s * 6;
+  document.getElementById("hour-hand").style.transform = `translateX(-50%) rotate(${hDeg}deg)`;
+  document.getElementById("minute-hand").style.transform = `translateX(-50%) rotate(${mDeg}deg)`;
+  document.getElementById("second-hand").style.transform = `translateX(-50%) rotate(${sDeg}deg)`;
+
+  // Digital clock
+  const pad = n => String(n).padStart(2, "0");
+  document.getElementById("digital-clock").textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+
+  // Calendar (only rebuild when day changes)
+  if (now.getDate() !== lastCalDay) {
+    lastCalDay = now.getDate();
+    renderCalendar(now);
+  }
+}
+
+function renderCalendar(date) {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const today = date.getDate();
+
+  document.getElementById("cal-header").textContent =
+    date.toLocaleString("default", { month: "long", year: "numeric" });
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const grid = document.getElementById("cal-grid");
+  grid.innerHTML = "";
+
+  for (let i = 0; i < firstDay; i++) {
+    grid.appendChild(document.createElement("span"));
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement("span");
+    cell.textContent = d;
+    if (d === today) cell.className = "today";
+    grid.appendChild(cell);
+  }
+}
+
+updateClock();
+setInterval(updateClock, 1000);

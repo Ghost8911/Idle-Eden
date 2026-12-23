@@ -26,6 +26,24 @@
 
     <h2>Growth log</h2>
     <ul id="log"></ul>
+    <section id="time-widget">
+      <div class="clocks">
+        <div class="analog-clock" aria-label="Analog clock">
+          <div class="hand hour" id="hour-hand"></div>
+          <div class="hand minute" id="minute-hand"></div>
+          <div class="hand second" id="second-hand"></div>
+          <div class="center-dot"></div>
+        </div>
+        <div id="digital-clock">--:--:--</div>
+      </div>
+      <div id="calendar">
+        <div id="cal-header"></div>
+        <div class="cal-days">
+          <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+        </div>
+        <div id="cal-grid"></div>
+      </div>
+    </section>
   </main>
 
   <script src="script.js" defer></script>
